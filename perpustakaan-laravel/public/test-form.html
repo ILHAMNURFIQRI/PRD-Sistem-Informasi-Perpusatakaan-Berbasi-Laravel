@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Form</title>
+</head>
+<body>
+    <h1>Test Form Submit</h1>
+    
+    <form action="http://127.0.0.1:8000/admin/transaksi/1/approve" method="POST" id="testForm">
+        <input type="hidden" name="_token" value="test-token">
+        
+        <label>Tanggal Wajib Kembali:</label>
+        <input type="date" name="tanggal_wajib_kembali" value="2025-11-17" required>
+        <br><br>
+        
+        <button type="button" onclick="testSubmit()">Test Submit</button>
+    </form>
+    
+    <div id="output"></div>
+    
+    <script>
+    function testSubmit() {
+        const form = document.getElementById('testForm');
+        const formData = new FormData(form);
+        
+        document.getElementById('output').innerHTML = '<h3>Form Data:</h3>';
+        for (let pair of formData.entries()) {
+            document.getElementById('output').innerHTML += pair[0] + ': ' + pair[1] + '<br>';
+        }
+        
+        console.log('=== FORM DATA ===');
+        for (let pair of formData.entries()) {
+            console.log(pair[0] + ':', pair[1]);
+        }
+        
+        // Don't actually submit
+        // form.submit();
+    }
+    </script>
+</body>
+</html>
